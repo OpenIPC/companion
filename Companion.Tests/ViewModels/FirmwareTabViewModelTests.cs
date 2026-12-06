@@ -184,7 +184,7 @@ public class FirmwareTabViewModelTests
         var url = (string)InvokePrivateMethod(_viewModel, "BuildFirmwareDownloadUrl", "test-fw.tgz");
 
         // Assert
-        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/openipc-builder/releases/latest/download/test-fw.tgz"));
+        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/mabur/releases/latest/download/test-fw.tgz"));
     }
 
     [Test]
@@ -413,7 +413,7 @@ public class FirmwareTabViewModelTests
         Assert.That(result.ToArray(), Is.EqualTo(new[] { "camera-firmware.tgz" }));
     }
 
-    private const string MaburReleasesUrl = "https://api.github.com/repos/gilankpam/openipc-builder/releases?per_page=30";
+    private const string MaburReleasesUrl = "https://api.github.com/repos/gilankpam/mabur/releases?per_page=30";
 
     private const string MaburReleasesJson = """
         [
@@ -486,7 +486,7 @@ public class FirmwareTabViewModelTests
         _viewModel.SelectedFirmwareChannel = _viewModel.FirmwareChannels[1];
         var url = (string)InvokePrivateMethod(_viewModel, "BuildFirmwareDownloadUrl", "test-fw.tgz");
 
-        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/openipc-builder/releases/download/mabur-05fad388/test-fw.tgz"));
+        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/mabur/releases/download/mabur-05fad388/test-fw.tgz"));
     }
 
     [Test]
@@ -649,7 +649,7 @@ public class FirmwareTabViewModelTests
         var url = (string)InvokePrivateMethod(_viewModel, "BuildFirmwareDownloadUrl", "test-fw.tgz");
 
         Assert.That(_viewModel.FirmwareChannels, Is.EqualTo(new[] { "Latest" }));
-        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/openipc-builder/releases/latest/download/test-fw.tgz"));
+        Assert.That(url, Is.EqualTo("https://github.com/gilankpam/mabur/releases/latest/download/test-fw.tgz"));
     }
 
     private static void SetPrivateField(object target, string fieldName, object value)
