@@ -50,9 +50,9 @@ public class GitHubReleaseListTests
     [Test]
     public void BuildReleasesUrl_UsesOwnerRepositoryAndPageSize()
     {
-        var channel = new FirmwareChannelDefinition { Owner = "gilankpam", Repository = "openipc-builder" };
+        var channel = new FirmwareChannelDefinition { Owner = "gilankpam", Repository = "mabur" };
 
         Assert.That(GitHubReleaseList.BuildReleasesUrl(channel),
-            Is.EqualTo("https://api.github.com/repos/gilankpam/openipc-builder/releases?per_page=30"));
+            Is.EqualTo("https://api.github.com/repos/gilankpam/mabur/releases?per_page=30"));
     }
 }

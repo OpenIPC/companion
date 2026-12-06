@@ -66,4 +66,54 @@ public class FirmwareSourceSettingsMigrationTests
         Assert.That(changed, Is.False);
         Assert.That(settings["FirmwareSources"]![1]!["Channels"]![0]!["Distribution"]!.ToString(), Is.EqualTo("GitHubRelease"));
     }
+
+    private static string MaburRepository(JObject settings) =>
+        settings["FirmwareSources"]![1]!["Channels"]![0]!["Repository"]!.ToString();
+
+    [Test]
+    public void MoveMaburRepository_LatestChannel_PointsAtMaburRepository()
+    {
+        JObject settings = CreateSettings("GitHubReleaseList");
+
+        bool changed = FirmwareSourceSettingsMigration.MoveMaburRepository(settings);
+
+        Assert.That(changed, Is.True);
+        Assert.That(MaburRepository(settings), Is.EqualTo("mabur"));
+        Assert.That(settings["FirmwareSources"]![0]!["Channels"]![0]!["Repository"]!.ToString(), Is.EqualTo("builder"));
+    }
+
+    [Test]
+    public void MoveMaburRepository_AfterReleaseListUpgrade_MovesPreviousDefault()
+    {
+        JObject settings = CreateSettings("GitHubRelease");
+
+        FirmwareSourceSettingsMigration.UpgradeMaburReleaseList(settings);
+        FirmwareSourceSettingsMigration.MoveMaburRepository(settings);
+
+        Assert.That(settings["FirmwareSources"]![1]!["Channels"]![0]!["Distribution"]!.ToString(), Is.EqualTo("GitHubReleaseList"));
+        Assert.That(MaburRepository(settings), Is.EqualTo("mabur"));
+    }
+
+    [Test]
+    public void MoveMaburRepository_PinnedReleaseTag_LeavesChannelAlone()
+    {
+        JObject settings = CreateSettings("GitHubRelease", "mabur-05fad388");
+
+        FirmwareSourceSettingsMigration.MoveMaburRepository(settings);
+
+        Assert.That(MaburRepository(settings), Is.EqualTo("openipc-builder"));
+    }
+
+    [Test]
+    public void MoveMaburRepository_RunsOnce_KeepsLaterHandEditedChannel()
+    {
+        JObject settings = CreateSettings("GitHubReleaseList");
+        FirmwareSourceSettingsMigration.MoveMaburRepository(settings);
+        settings["FirmwareSources"]![1]!["Channels"]![0]!["Repository"] = "openipc-builder";
+
+        bool changed = FirmwareSourceSettingsMigration.MoveMaburRepository(settings);
+
+        Assert.That(changed, Is.False);
+        Assert.That(MaburRepository(settings), Is.EqualTo("openipc-builder"));
+    }
 }
