@@ -69,7 +69,7 @@ GitHub release or `.tgz` files committed to a repository directory.
         "Name": "Latest",
         "Distribution": "GitHubReleaseList",
         "Owner": "gilankpam",
-        "Repository": "openipc-builder",
+        "Repository": "mabur",
         "ReleaseTag": "latest",
         "FileExtension": ".tgz"
       }
@@ -92,6 +92,8 @@ are hidden, and `(latest)` marks the most recently published one. Choosing the
 newest entry follows future releases; choosing an older entry keeps that
 release selected. If the list cannot be loaded, the channel uses its
 `ReleaseTag` (default `latest`). Companion switches the earlier default Mabur
-channel to `GitHubReleaseList` once; later edits to the file are kept.
+channel to `GitHubReleaseList` once, and moves an unpinned Mabur channel from
+`gilankpam/openipc-builder` to `gilankpam/mabur` once; later edits to the file
+are kept.
 `RepositoryContents` channels may set `Branch` and an optional
 repository-relative `Path`. Restart Companion after editing the file.

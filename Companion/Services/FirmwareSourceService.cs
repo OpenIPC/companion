@@ -127,7 +127,7 @@ public sealed class FirmwareSourceService : IFirmwareSourceService
                     Name = "Latest",
                     Distribution = GitHubReleaseList.Distribution,
                     Owner = "gilankpam",
-                    Repository = "openipc-builder"
+                    Repository = "mabur"
                 }
             ]
         }

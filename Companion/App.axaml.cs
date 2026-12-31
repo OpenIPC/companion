@@ -150,6 +150,12 @@ public class App : Application
                 hasChanges = true;
                 Log.Information("Applied the Mabur release-list firmware source migration");
             }
+
+            if (FirmwareSourceSettingsMigration.MoveMaburRepository(existingSettings))
+            {
+                hasChanges = true;
+                Log.Information("Applied the Mabur repository firmware source migration");
+            }
             // Add more upgrade steps for other sections as needed
             
             // Save changes if needed
@@ -567,7 +573,7 @@ public class App : Application
                         new JProperty("Name", "Latest"),
                         new JProperty("Distribution", "GitHubReleaseList"),
                         new JProperty("Owner", "gilankpam"),
-                        new JProperty("Repository", "openipc-builder"),
+                        new JProperty("Repository", "mabur"),
                         new JProperty("ReleaseTag", "latest"),
                         new JProperty("FileExtension", ".tgz"))))));
     }
