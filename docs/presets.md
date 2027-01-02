@@ -48,7 +48,7 @@ files:
 ---
 
 ## 3. Preset loading
-1) Submit a pull request: https://github.com/OpenIPC/fpv-presets
+1) Online: the [fpv-presets](https://github.com/OpenIPC/fpv-presets) repository is archived. Its presets remain available for reading, but new ones are no longer accepted.
 2) Local:
    - The application scans the `presets/` directory.
    - It parses each `preset-config.yaml` to create a `Preset` object.
